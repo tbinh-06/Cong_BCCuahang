@@ -1,0 +1,1179 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Báo cáo Tình hình cửa hàng — Cộng Cà Phê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+<style>
+:root{
+  --paper:#E9E2D0; --card:#F7F3E7; --card2:#FBF8EF;
+  --ink:#26251F; --ink2:#5C5A4E; --ink3:#8B8776;
+  --olive:#3F4A35; --olive2:#5C6B47; --olive3:#8A9670;
+  --red:#A3352B; --mustard:#C08A2E; --indigo:#41607C; --teal:#4E7A6B;
+  --line:#D6CDB6; --line2:#C3B99E;
+  --r:3px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.5}
+h1,h2,h3,h4{margin:0;font-family:'Oswald','Be Vietnam Pro',sans-serif;font-weight:500;letter-spacing:.3px}
+
+.shell{display:flex;min-height:100vh}
+.side{width:232px;flex:0 0 232px;background:var(--olive);color:#CFD3BC;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);overflow-y:auto}
+.brand{padding:18px 18px 15px;border-bottom:1px solid rgba(233,226,208,.18)}
+.brand .t{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.8px;color:#F2EBD8;line-height:1.2}
+.brand .s{font-size:10.5px;color:#9AA486;margin-top:4px;letter-spacing:.3px}
+.nav{padding:8px 0;border-bottom:1px solid rgba(233,226,208,.18)}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;cursor:pointer;
+  color:#CFD3BC;text-align:left;padding:11px 18px;font:inherit;font-size:13.5px;border-left:3px solid transparent}
+.nav button svg{flex:0 0 16px;opacity:.72}
+.nav button:hover{background:rgba(255,255,255,.05);color:#F2EBD8}
+.nav button.on{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--mustard)}
+.nav button.on svg{opacity:1}
+.nav button:focus-visible{outline:2px solid var(--mustard);outline-offset:-2px}
+
+.fil{padding:14px 18px 8px;flex:1}
+.fil .ft{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1.4px;color:#8E9A75;text-transform:uppercase;margin-bottom:10px}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:11px;color:#9AA486;margin-bottom:4px}
+.f select{width:100%;background:#36402D;border:1px solid #58664A;border-radius:var(--r);padding:6px 8px;
+  font:inherit;font-size:12.5px;color:#E4E0CE}
+.f select:focus-visible{outline:2px solid var(--mustard);outline-offset:1px}
+.f input[type=month]{width:100%;background:#36402D;border:1px solid #58664A;border-radius:var(--r);padding:5px 8px;
+  font:inherit;font-size:12.5px;color:#E4E0CE;color-scheme:dark}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.f .two span{display:block;font-size:10px;color:#8E9A75;margin-bottom:2px}
+.pend{display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:9px;white-space:nowrap;
+  background:#F3E9CF;color:#7A5A12;border:1px dashed #C08A2E;margin-left:6px;vertical-align:2px;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:0}
+.kpi .kt .pend{margin-left:4px;vertical-align:0}
+.hc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.hc .badge{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;letter-spacing:.6px;padding:2px 12px;border-radius:var(--r)}
+.hc .ok{background:#E3EAD6;color:#3A7D44}.hc .bad{background:#F5E0DC;color:#B3261E}
+.hc .t{font-size:12px;color:var(--ink2)}
+td .ok{color:#3A7D44;font-weight:600}td .bad{color:#B3261E;font-weight:600}
+tr.sub td:first-child{padding-left:24px;color:var(--ink2)}
+tr.grp td{font-weight:600;background:#F2EDDF}
+.fbtn{width:100%;background:transparent;border:1px solid #58664A;color:#CFD3BC;border-radius:var(--r);
+  padding:7px;font:inherit;font-size:12px;cursor:pointer;margin-top:3px}
+.fbtn:hover{background:rgba(255,255,255,.07);color:#F2EBD8}
+.sidefoot{padding:12px 18px;font-size:10.5px;color:#9AA486;border-top:1px solid rgba(233,226,208,.18);line-height:1.45}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.mast{background:var(--card);border-bottom:1px solid var(--line2);padding:15px 26px;
+  display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.mast h1{font-size:21px;color:var(--olive)}
+.mast .sub{font-size:12px;color:var(--ink2);margin-top:3px}
+.mast .scope{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.scope div{font-size:11px;color:var(--ink3)}
+.scope div b{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-top:1px}
+.wrap{padding:18px 26px 50px}
+.page{display:none}.page.on{display:block}
+
+.sh{display:flex;align-items:baseline;gap:10px;margin:24px 0 11px;flex-wrap:wrap}
+.sh:first-child{margin-top:0}
+.sh h2{font-size:17px;color:var(--olive)}
+.sh .n{font-family:'Oswald',sans-serif;font-size:11.5px;color:var(--ink3)}
+.sh p{margin:0;font-size:12px;color:var(--ink3)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px}
+.card h3{font-size:14px;color:var(--olive);margin-bottom:2px}
+.card .hint{font-size:11.5px;color:var(--ink3);margin-bottom:10px}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:1fr 1fr}
+.g21{grid-template-columns:1.35fr 1fr}
+.g12{grid-template-columns:1fr 1.35fr}
+
+.kpis{display:grid;gap:11px;margin-bottom:4px}
+.k5{grid-template-columns:repeat(5,1fr)}
+.k4{grid-template-columns:repeat(4,1fr)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;
+  display:flex;gap:10px;align-items:flex-start}
+.kpi .ic{flex:0 0 30px;height:30px;border-radius:var(--r);display:flex;align-items:center;justify-content:center}
+.kpi .ic svg{width:17px;height:17px}
+.kpi .bd{min-width:0;flex:1}
+.kpi .kt{font-size:11px;color:var(--ink3);line-height:1.3}
+.kpi .kv{font-family:'Oswald',sans-serif;font-weight:500;font-size:22px;margin-top:2px;
+  color:var(--olive);font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .kd{font-size:11px;color:var(--ink3);margin-top:2px}
+.kpi .kd .up{color:var(--olive2);font-weight:600}
+.kpi .kd .dn{color:var(--red);font-weight:600}
+
+.chart{width:100%;height:300px}
+.chart.sm{height:240px}
+.dtree{display:grid;grid-template-columns:150px repeat(5,minmax(150px,1fr));gap:0;overflow-x:auto;margin-top:6px}
+.dcol{padding:0 10px;border-left:1px solid var(--line);min-width:0}
+.dcol:first-child{border-left:0;padding-left:0}
+.dcol h4{margin:0 0 8px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.dcol h4 span{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlist{max-height:470px;overflow-y:auto;padding-right:2px}
+.dn{padding:6px 7px 7px;border-radius:var(--r);cursor:pointer;border:1px solid transparent;margin-bottom:3px}
+.dn:hover{background:var(--card2)}
+.dn.on{background:var(--card2);border-color:#C3B99E}
+.dn .t{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--ink)}
+.dn .t b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dn .t i{font-style:normal;color:var(--ink2);white-space:nowrap;font-size:11.5px}
+.dn .br{height:7px;background:#E9E3D0;border-radius:4px;margin-top:4px;overflow:hidden}
+.dn .br div{height:100%;background:#A9B08F;border-radius:4px}
+.dn.on .br div{background:#3F4A35}
+.dn .s{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.dn.leaf{cursor:default}
+.droot{font-size:11px;color:var(--ink3)}
+.droot b{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:22px;color:var(--ink);margin:2px 0}
+.gstat{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:4px;padding-top:10px}
+.gstat div{text-align:center;font-size:11px;color:var(--ink3)}
+.gstat div+div{border-left:1px solid var(--line)}
+.gstat b{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:17px;color:var(--ink);margin-top:2px}
+.gstat i{font-style:normal;font-size:11px;color:var(--ink3);margin-left:3px}
+.chart.lg{height:380px}
+.chart.xl{height:430px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;font-weight:600;color:var(--ink2);background:var(--card2);position:sticky;top:0;z-index:1}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+tbody tr:hover{background:#EFEADA}
+.tbl{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.mono{font-variant-numeric:tabular-nums}
+.up{color:var(--olive2)}.dn{color:var(--red)}
+.pill{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.p3{background:#F5E4D8;color:#8A3B22;border:1px solid #D8A78C}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.seg button{background:var(--card2);border:0;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--olive);color:#F2EBD8}
+.seg button:focus-visible{outline:2px solid var(--mustard);outline-offset:-2px}
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:8px}
+
+@media (max-width:1280px){.k5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.g2,.g21,.g12{grid-template-columns:1fr}.k4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .shell{flex-direction:column}
+  .side{width:100%;flex:none;height:auto;position:static}
+  .nav{display:flex;overflow-x:auto;padding:0}
+  .nav button{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:11px 14px}
+  .nav button.on{border-left:0;border-bottom-color:var(--mustard)}
+  .fil{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .fil .ft{grid-column:1/-1}
+  .sidefoot{display:none}
+  .mast{position:static}
+  .wrap,.mast{padding-left:14px;padding-right:14px}
+  .k5,.k4{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="t">TÌNH HÌNH CỬA HÀNG</div>
+      <div class="s">Cộng Cà Phê · Base Data Service</div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-p="p1" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+        Bản đồ toàn chuỗi</button>
+      <button data-p="p2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>
+        Hiệu suất kinh doanh</button>
+    </nav>
+    <div class="fil">
+      <div class="ft">Bộ lọc</div>
+      <div class="f"><label>Thời gian</label>
+        <div class="two"><div><span>Từ tháng</span><input type="month" id="fTu" value="2026-11" min="2025-01" max="2026-12" aria-label="Từ tháng"></div>
+          <div><span>Đến tháng</span><input type="month" id="fDen" value="2026-11" min="2025-01" max="2026-12" aria-label="Đến tháng"></div></div></div>
+      <div class="f"><label for="fSo">Kỳ so sánh</label><select id="fSo"></select></div>
+      <div class="f"><label for="fMien">Miền</label><select id="fMien"></select></div>
+      <div class="f"><label for="fKV">Khu vực</label><select id="fKV"></select></div>
+      <div class="f"><label for="fCDT">Nhóm chủ đầu tư</label><select id="fCDT"></select></div>
+      <div class="f"><label for="fTuoi">Thời gian hoạt động</label><select id="fTuoi"></select></div>
+      <div class="f"><label for="fCH">Cửa hàng</label><select id="fCH"></select></div>
+      <div class="f"><label for="fPeer">Mốc so sánh</label><select id="fPeer"></select></div>
+      <button class="fbtn" id="fReset">Xoá bộ lọc</button>
+    </div>
+    <div class="sidefoot">Dữ liệu vận hành trong bản demo là số giả lập.<br>Danh mục sản phẩm và giá vốn lấy từ file costing.<br>Nhãn <span class="pend" style="margin:0">chờ dữ liệu</span> đánh dấu chỉ số chưa có nguồn trong DWH.</div>
+  </aside>
+
+  <div class="main">
+    <header class="mast">
+      <div>
+        <h1 id="mTitle">Bản đồ toàn chuỗi</h1>
+        <div class="sub" id="mSub"></div>
+      </div>
+      <div class="scope">
+        <div>Cửa hàng trong bộ lọc<b id="sCH">—</b></div>
+        <div>Kỳ báo cáo<b id="sKy">—</b></div>
+        <div>So với<b id="sSo">—</b></div>
+        <div>Mốc so sánh<b id="sPeer">—</b></div>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ======================= TRANG 1 ======================= -->
+      <section class="page on" id="p1">
+        <div class="kpis k5" id="k1"></div>
+
+        <div class="sh"><span class="n">4.1</span><h2>Ma trận phân nhóm cửa hàng</h2>
+          <p>Trục ngang: % tăng trưởng doanh thu. Trục dọc: điểm chất lượng vận hành. Kích thước điểm: doanh thu trong kỳ.</p></div>
+        <div class="grid g21">
+          <div class="card">
+            <div class="rowhead">
+              <h3>Phân bố cửa hàng theo tăng trưởng và chất lượng vận hành<span class="pend">chờ dữ liệu CLVH</span></h3>
+              <div class="seg" id="segColor">
+                <button data-c="khu_vuc" class="on">Màu theo khu vực</button>
+                <button data-c="cdt">Chủ đầu tư</button>
+                <button data-c="peer">Nhóm peer</button>
+              </div>
+            </div>
+            <div class="hint" id="hMatrix">Đường ngang tại mốc 82 điểm (mốc đang chờ thống nhất với BC CLVH: 82 hay 85%). Đường dọc tại trung vị tăng trưởng của mốc so sánh.</div>
+            <div id="c_matrix" class="chart xl"></div>
+            <div class="legend" id="lgQuad"></div>
+          </div>
+          <div class="card">
+            <h3>Số cửa hàng theo góc phần tư</h3>
+            <div class="hint">Tỉ trọng doanh thu của từng góc trong tổng doanh thu bộ lọc.</div>
+            <div id="c_quad" class="chart sm"></div>
+            <table id="t_quad" style="margin-top:4px"></table>
+          </div>
+        </div>
+
+        <div class="sh"><span class="n">4.2</span><h2>Độ lệch hiệu suất so với mốc so sánh</h2>
+          <p>Chênh lệch % tăng trưởng và chênh lệch điểm chất lượng vận hành so với mốc 82.</p></div>
+        <div class="card">
+          <div class="rowhead">
+            <h3>Mức chênh lệch theo đơn vị<span class="pend">chờ dữ liệu CLVH</span></h3>
+            <div class="seg" id="segLevel">
+              <button data-l="ch" class="on">Cửa hàng</button>
+              <button data-l="khu_vuc">Khu vực</button>
+              <button data-l="peer">Nhóm peer</button>
+            </div>
+          </div>
+          <div class="hint">Thanh bên trái là chênh lệch dưới mốc, bên phải là trên mốc.</div>
+          <div id="c_dev" class="chart" style="height:460px"></div>
+        </div>
+
+        <div class="sh"><span class="n">4.3 · 4.4</span><h2>Danh sách cửa hàng dẫn đầu và cuối bảng</h2>
+          <p>Ưu tiên cửa hàng nằm xa nhất trong góc phần tư I (top) và III (bottom). Góc không đủ 10 cửa hàng thì bổ sung theo điểm tổng hợp.</p></div>
+        <div class="grid g2">
+          <div class="card"><h3>Top 10 cửa hàng<span class="pend">chờ dữ liệu CLVH</span></h3>
+            <div class="hint">Bước 1: cửa hàng góc I, xếp theo khoảng cách tới tâm ma trận (tăng trưởng và CLVH đã chuẩn hoá). Bước 2: bổ sung theo điểm tổng hợp 40% quy mô · 35% tăng trưởng · 25% CLVH.</div>
+            <div class="tbl"><table id="t_top"></table></div></div>
+          <div class="card"><h3>Bottom 10 cửa hàng<span class="pend">chờ dữ liệu CLVH</span></h3>
+            <div class="hint">Cùng cách tính với góc III, bổ sung theo điểm tổng hợp từ thấp lên.</div>
+            <div class="tbl"><table id="t_bot"></table></div></div>
+        </div>
+
+        <div class="sh"><span class="n">4.5</span><h2>Cửa hàng không đạt target dự kiến</h2>
+          <p>Doanh thu dự kiến cuối kỳ tính theo tốc độ luỹ kế hiện tại.</p></div>
+        <div class="card">
+          <div class="rowhead"><h3>Danh sách cảnh báo<span class="pend">chờ dữ liệu target</span></h3><span id="warnCount" class="pill p3"></span></div>
+          <div class="hint">Chênh lệch là phần thiếu so với target kỳ.</div>
+          <div class="tbl" style="max-height:300px"><table id="t_warn"></table></div>
+        </div>
+      </section>
+
+      <!-- ======================= TRANG 2 ======================= -->
+      <section class="page" id="p2">
+        <div class="sh"><span class="n">5.1</span><h2>Chỉ số tổng</h2>
+          <p id="p2scope"></p></div>
+        <div class="grid g12" style="margin-bottom:13px">
+          <div class="card">
+            <h3>Tổng doanh thu so với target<span class="pend">chờ dữ liệu target</span></h3>
+            <div class="hint">Vạch xanh trên vòng cung là target kỳ.</div>
+            <div id="c_gauge" class="chart" style="height:190px"></div>
+            <div class="gstat" id="gstat"></div>
+          </div>
+          <div>
+            <div class="kpis k4" id="k2a"></div>
+            <div class="kpis k4" id="k2b" style="margin-top:11px"></div>
+          </div>
+        </div>
+        <div class="kpis k5" id="k2c"></div>
+        <div class="kpis k5" id="k2d" style="margin-top:11px"></div>
+
+        <div class="sh"><span class="n">5.2 · 5.3</span><h2>Doanh thu theo kênh và cơ cấu hàng bán</h2></div>
+        <div class="grid" style="grid-template-columns:1fr;gap:13px">
+          <div class="card"><h3>Doanh thu theo kênh bán</h3>
+            <div class="hint">Tầng 1 tách theo kênh bán (tại chỗ / đối tác giao hàng). Tầng 2 tách theo nguồn ưu đãi theo đầu mã CTKM (CRM, nội bộ, CTKM khác); hoá đơn không áp dụng CTKM là doanh thu tự nhiên. %markdown = CPGG / DT hoá đơn có CTKM; %promo = CPGG / doanh số.</div>
+            <table id="t_kenh"></table>
+            <div id="c_kenh" class="chart sm" style="margin-top:8px"></div>
+          </div>
+          <div class="card">
+            <div class="rowhead"><h3>Cơ cấu hàng bán theo danh mục sản phẩm</h3>
+              <div class="seg" id="segTree">
+                <button data-m="dt" class="on">Theo doanh thu</button>
+                <button data-m="sl">Theo số lượng</button>
+              </div></div>
+            <div class="hint">Mỗi cột là một tầng: loại sản phẩm › nhóm › dòng › món › SKU. Bấm một mục để xem tầng dưới của mục đó. Thanh thể hiện tỷ trọng trong mục cha; dòng phụ là tỷ trọng trên tổng. Trên Power BI dùng visual Decomposition tree.</div>
+            <div id="c_tree" class="dtree"></div>
+          </div>
+        </div>
+
+        <div class="sh"><span class="n">5.4</span><h2>Cơ cấu menu</h2>
+          <p>Trục ngang: sản lượng bán. Trục dọc: biên lợi nhuận gộp. Chia bốn nhóm theo trung vị.</p></div>
+        <div class="grid g21">
+          <div class="card"><h3>Ma trận menu engineering</h3>
+            <div class="hint">Giá vốn của bốn SKU đồ uống hè 2026 lấy từ file costing, các món còn lại là số giả lập.</div>
+            <div id="c_menu" class="chart lg"></div>
+            <div class="legend" id="lgMenu"></div>
+          </div>
+          <div class="card"><h3>Mức độ lành mạnh của menu</h3>
+            <div class="hint">Theo 7 chỉ số benchmark đã chốt ở báo cáo Menu Engineering. Healthy khi đạt từ 5/7 chỉ số.</div>
+            <div class="hc" id="hcMenu"></div>
+            <table id="t_bench"></table>
+            <table id="t_menu" style="margin-top:12px"></table>
+          </div>
+        </div>
+
+        <div class="sh"><span class="n">5.5 · 5.6</span><h2>Lượt khách và nhân sự theo thứ và giờ</h2>
+          <p>Hai bảng dùng chung trục để đối chiếu mức bố trí nhân sự với nhịp khách.</p></div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="rowhead"><h3>Lượt khách theo thứ và giờ</h3>
+              <div class="seg" id="segHeat">
+                <button data-h="tc" class="on">Số hoá đơn</button>
+                <button data-h="du">% đồ uống</button>
+                <button data-h="upt">UPT/đơn</button>
+                <button data-h="dt">% doanh thu</button>
+              </div></div>
+            <div class="hint">Cột là thứ, hàng là giờ. Hàng và cột "Tổng" là tổng với số hoá đơn và % doanh thu, bình quân với hai chỉ số còn lại.</div>
+            <div id="c_heatTC" class="chart" style="height:520px"></div>
+          </div>
+          <div class="card"><h3>Số nhân sự có mặt theo thứ và giờ<span class="pend">chờ dữ liệu chấm công</span></h3>
+            <div class="hint">Cùng trục với bảng bên trái. Hàng và cột "Tổng" là tổng số lượt nhân sự.</div>
+            <div id="c_heatNS" class="chart" style="height:520px"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:13px">
+          <h3>Doanh thu trên mỗi giờ công theo thứ và giờ<span class="pend">chờ dữ liệu chấm công</span></h3>
+          <div class="hint">Ghép hai bảng trên để thấy khung giờ nào đang thừa hoặc thiếu người.</div>
+          <div id="c_heatEff" class="chart" style="height:470px"></div>
+        </div>
+
+        <div class="sh"><span class="n">5.7</span><h2>Tương quan tuân thủ quy trình và UPT</h2>
+          <p>Mỗi điểm là một cửa hàng trong bộ lọc.</p></div>
+        <div class="card">
+          <h3>Điểm hạng mục B3 (tiêu chuẩn bán hàng) trong bản chấm QC/KHBM và số món trên mỗi hoá đơn<span class="pend">chờ dữ liệu CLVH</span></h3>
+          <div class="hint">Đường thẳng là xu hướng hồi quy tuyến tính.</div>
+          <div id="c_b3" class="chart lg"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================================================================
+   1. DỮ LIỆU
+   - Danh mục sản phẩm 5 tầng và giá vốn 4 SKU hè 2026: lấy từ file costing
+   - Cửa hàng, doanh thu, điểm QC, giờ công: giả lập bằng PRNG seed cố định
+   ====================================================================== */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mulberry32(20261202);
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const gauss=()=>{let s=0;for(let i=0;i<4;i++)s+=rnd();return (s-2)/1.1};
+
+const MIEN={"Miền Bắc":["Hà Nội","Hải Phòng","Quảng Ninh","Bắc Ninh"],
+            "Miền Trung":["Đà Nẵng","Huế","Hội An","Nha Trang"],
+            "Miền Nam":["TP. Hồ Chí Minh","Bình Dương","Cần Thơ","Vũng Tàu"]};
+const CDT=["Tự vận hành","Nhượng quyền trong nước","Nhượng quyền quốc tế"];
+const BOI_CANH=["Phố","Trung tâm thương mại","Khu văn phòng","Điểm du lịch"];
+const TEN_PHO=["Triệu Việt Vương","Điện Biên Phủ","Láng Hạ","Trích Sài","Nguyễn Hữu Huân","Lý Thường Kiệt",
+ "Trần Hưng Đạo","Phan Đình Phùng","Hàng Hành","Quang Trung","Lê Lợi","Bà Triệu","Nguyễn Huệ","Hai Bà Trưng",
+ "Trần Phú","Nguyễn Thái Học","Phạm Ngũ Lão","Lê Duẩn","Tôn Đức Thắng","Hoàng Diệu","Kim Mã","Cầu Giấy",
+ "Xuân Thuỷ","Thái Hà","Nguyễn Chí Thanh","Giảng Võ","Đội Cấn","Văn Cao","Thuỵ Khuê","Yên Phụ","Tràng Thi",
+ "Hàng Bài","Nhà Thờ","Đinh Tiên Hoàng","Bạch Đằng","Nguyễn Du","Lê Thánh Tôn","Đồng Khởi","Pasteur","Võ Văn Tần"];
+
+const STORES=[];
+let si=0;
+Object.keys(MIEN).forEach(mien=>{
+  MIEN[mien].forEach(kv=>{
+    const n = kv==="Hà Nội"?16 : kv==="TP. Hồ Chí Minh"?13 : kv==="Đà Nẵng"?7 : 4+Math.floor(rnd()*3);
+    for(let i=0;i<n;i++){
+      const thang_hd=Math.round(3+Math.pow(rnd(),.7)*68);
+      const bc=pick(BOI_CANH);
+      const BASE_DT={"Trung tâm thương mại":95,"Phố":130,"Khu văn phòng":110,"Điểm du lịch":135};
+      const dien_tich=Math.max(55,Math.round(BASE_DT[bc]+gauss()*42));
+      STORES.push({
+        ma:"CH"+String(++si).padStart(3,"0"),
+        ten:(()=>{let t=TEN_PHO[si%TEN_PHO.length]+" · "+kv,k=2;while(STORES.some(x=>x.ten===t))t=TEN_PHO[si%TEN_PHO.length]+" "+(k++)+" · "+kv;return t})(),
+        mien, khu_vuc:kv,
+        cdt: kv==="Hà Nội"||kv==="TP. Hồ Chí Minh" ? (rnd()<.45?"Tự vận hành":"Nhượng quyền trong nước")
+             : (rnd()<.12?"Nhượng quyền quốc tế":rnd()<.3?"Tự vận hành":"Nhượng quyền trong nước"),
+        thang_hd, boi_canh:bc, dien_tich,
+        so_ghe: Math.round(dien_tich/2.6),
+        gio_mo:7, gio_dong: bc==="Điểm du lịch"?23:22
+      });
+    }
+  });
+});
+
+/* doanh thu, tăng trưởng, điểm QC */
+const HE_SO_BC={"Phố":1.0,"Trung tâm thương mại":1.18,"Khu văn phòng":.92,"Điểm du lịch":1.08};
+const HE_SO_KV={"Hà Nội":1.15,"TP. Hồ Chí Minh":1.1,"Đà Nẵng":.95,"Hải Phòng":.82,"Quảng Ninh":.78,
+ "Bắc Ninh":.72,"Huế":.74,"Hội An":.88,"Nha Trang":.86,"Bình Dương":.8,"Cần Thơ":.76,"Vũng Tàu":.79};
+STORES.forEach(s=>{
+  const base=118e6*HE_SO_BC[s.boi_canh]*HE_SO_KV[s.khu_vuc]*(s.dien_tich/120)*(.78+rnd()*.5);
+  const treo = s.thang_hd<12 ? .72+s.thang_hd*.022 : 1;
+  s.dt_thang = Math.round(base*treo/1e3)*1e3;
+  s.tang_truong = +( (s.thang_hd<12? .14+gauss()*.12 : .012+gauss()*.085) ).toFixed(4);
+  s.clvh = Math.min(96.5, Math.max(58, 82 + gauss()*7.5 + (s.cdt==="Tự vận hành"?2.1:-.8) + (s.thang_hd<12?-2.4:.4)));
+  s.clvh = +s.clvh.toFixed(1);
+  s.b3   = Math.min(100, Math.max(46, s.clvh + gauss()*6.5));
+  s.target= Math.round(s.dt_thang*(0.93+rnd()*0.15)/1e3)*1e3;
+  s.pace  = 0.88+rnd()*0.26;   // tốc độ luỹ kế so với đều nhịp
+  s.tc    = Math.round(s.dt_thang/ (52000+gauss()*7000) );
+  s.aov   = Math.round(s.dt_thang/s.tc);
+  s.upt   = +(1.28 + (s.b3-82)*0.0085 + gauss()*.07).toFixed(3);
+  s.gio_cong = Math.round(s.dien_tich*2.35 + gauss()*90 + 560);
+  s.peer_tuoi = s.thang_hd<12?"Dưới 12 tháng":s.thang_hd<36?"12–36 tháng":"Trên 36 tháng";
+});
+const dtSorted=[...STORES].map(s=>s.dien_tich).sort((a,b)=>a-b);
+const q1=dtSorted[Math.floor(dtSorted.length/3)], q2=dtSorted[Math.floor(dtSorted.length*2/3)];
+STORES.forEach(s=>{
+  s.peer_qm = s.dien_tich<q1?"Nhỏ":s.dien_tich<q2?"Vừa":"Lớn";
+  s.peer = s.peer_tuoi+" · "+s.peer_qm+" · "+s.boi_canh;
+  s.peer_rut = s.peer_tuoi+" · "+s.peer_qm;
+});
+
+/* ---- danh mục sản phẩm 5 tầng ---- */
+const REAL_COST=[
+ {mon:"Sữa chua tuyết mãng cầu",size:"16oz",gia:69000,cogs:17816.22486},
+ {mon:"Vina-cano mãng cầu",size:"16oz",gia:69000,cogs:14814.79052},
+ {mon:"Shan nhài mãng cầu",size:"16oz",gia:69000,cogs:15019.38517},
+ {mon:"Xoài leo mãng cầu",size:"14oz",gia:69000,cogs:15455.3624}];
+const MENU=[
+ ["Đồ uống","Sinh tố Cộng đổi mới","Cốt dừa cà phê","Cốt dừa cà phê",62000,0.7,120],
+ ["Đồ uống","Sinh tố Cộng đổi mới","Cốt dừa cốm","Cốt dừa cốm",65000,0.66,35],
+ ["Đồ uống","Sinh tố Cộng đổi mới","Cốt dừa ca cao","Cốt dừa ca cao",65000,0.66,15],
+ ["Đồ uống","Sinh tố Cộng đổi mới","Cốt dừa đậu xanh","Cốt dừa đậu xanh",65000,0.67,8],
+ ["Đồ uống","Cà phê ta","Hiện đại","Bạc xỉu",45000,0.74,52],
+ ["Đồ uống","Cà phê ta","Hiện đại","Nâu kem muối",50000,0.72,26],
+ ["Đồ uống","Cà phê ta","Truyền thống","Nâu",36000,0.79,37],
+ ["Đồ uống","Cà phê ta","Truyền thống","Sữa đá Sài Gòn",45000,0.76,23],
+ ["Đồ uống","Trái cây tươi","Nước ép","Cóc xanh",62000,0.64,22],
+ ["Đồ uống","Trái cây tươi","Nước ép","Chanh leo",53000,0.66,10],
+ ["Đồ uống","Trái cây tươi","Sinh tố","Sinh tố xoài",66000,0.6,12],
+ ["Đồ uống","Trà cổ thụ","Trà sữa cổ thụ","Trà nhài sữa",52000,0.71,22],
+ ["Đồ uống","Trà cổ thụ","Trà trái cây","Trà nhài chanh leo",51000,0.71,20],
+ ["Đồ uống","Trà cổ thụ","Trà trái cây","Trà cam quế",46000,0.73,12],
+ ["Đồ uống","Trà cổ thụ","Trà trái cây","Trà quất mật ong",48000,0.74,11],
+ ["Đồ uống","Sữa chua","Sữa chua tuyết","Sữa chua tuyết trái cây",65000,0.62,10],
+ ["Đồ uống","Sữa chua","Sữa chua tuyết","Sữa chua tuyết",47000,0.69,12],
+ ["Đồ uống","Đồ địa phương","Cacao quế","Cacao quế",62000,0.66,7],
+ ["Đồ uống","Đồ địa phương","Hà Nội sấu soda","Hà Nội sấu soda",62000,0.68,6],
+ ["Đồ uống","Đồ uống theo mùa","Đồ uống mùa hè","Trà muối mơ",46000,0.7,7],
+ ["Đồ uống","Cà phê tây","Americano","Chú Sam",43000,0.78,1],
+ ["Đồ ăn","Đồ ăn chơi","Hạt chế biến","Hướng dương",29000,0.55,26],
+ ["Đồ ăn","Đồ ăn chơi","Thịt bò khô","Thịt bò khô",39000,0.45,3],
+ ["Đồ ăn","Đồ ăn chơi","Snack","Oishi",20000,0.4,5],
+ ["Đồ ăn","Đồ ăn hơi no","Bánh mỳ","Bánh mỳ chấm sữa",26000,0.52,7],
+ ["Đồ ăn","Đồ ăn hơi no","Bánh giò","Bánh giò",45000,0.4,2],
+ ["Sản phẩm quà tặng","Cà phê gói","Cà phê hòa tan","Cốt dừa hộp",64000,0.42,6],
+ ["Sản phẩm quà tặng","Cà phê gói","Cà phê hòa tan","Nâu kem muối hộp",53000,0.4,4],
+ ["Sản phẩm quà tặng","Trung thu","Trung thu","Bánh trung thu lẻ",50000,0.35,6],
+ ["Sản phẩm quà tặng","Hàng tiêu dùng","Thời trang","Túi, ví",105000,0.38,1.2],
+ ["Sản phẩm quà tặng","Hàng tiêu dùng","Cốc, chén","Bình giữ nhiệt",315000,0.3,0.3],
+ ["Topping","Topping","Topping","Dừa khô",13000,0.6,12]];
+const SKUS=[];
+MENU.forEach(m=>{
+  const [loai,nhom,dong,mon,gia,gm,pop]=m;
+  const sizes = loai==="Đồ uống" ? ["14oz","16oz"] : ["1 phần"];
+  sizes.forEach(sz=>{
+    const g = sz==="16oz" ? gia+6000 : gia;
+    SKUS.push({loai,nhom,dong,mon,sku:mon+(sizes.length>1?" · "+sz:""),gia:g,cogs:g*(1-gm),
+      pop:pop*(sz==="16oz"?.62:1),real:false});
+  });
+});
+REAL_COST.forEach((r,i)=>SKUS.push({loai:"Đồ uống",nhom:"Đồ uống theo mùa",dong:"Mãng cầu hè 2026",
+  mon:r.mon,sku:r.mon+" · "+r.size,gia:r.gia,cogs:r.cogs,pop:[46,38,31,27][i],real:true}));
+
+/* ======================================================================
+   2. TIỆN ÍCH
+   ====================================================================== */
+const vnd=n=>Math.round(n).toLocaleString('vi-VN');
+const sv=n=>{const a=Math.abs(n);
+  if(a>=1e9)return (n/1e9).toFixed(2).replace('.',',')+" tỷ";
+  if(a>=1e6)return (n/1e6).toFixed(1).replace('.',',')+" tr";
+  if(a>=1e3)return Math.round(n/1e3)+"k";return vnd(n)};
+const pct=(n,d=1)=>(n*100).toFixed(d).replace('.',',')+"%";
+const sg=(n,d=1)=>(n>=0?"+":"")+pct(n,d);
+const num=n=>Math.round(n).toLocaleString('vi-VN');
+const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const uniq=a=>[...new Set(a)];
+const QUAD={I:{t:"I — Dẫn đầu",c:"#5C6B47"},II:{t:"II — Chất lượng chưa ra tiền",c:"#41607C"},
+            IV:{t:"IV — Tăng nóng",c:"#C08A2E"},III:{t:"III — Rủi ro",c:"#A3352B"}};
+const PALETTE=["#3F4A35","#C08A2E","#41607C","#A3352B","#8A9670","#4E7A6B","#7E6A4E","#9C7B52"];
+
+const SO=["Kỳ liền kề","Tháng trước","Quý trước","Cùng kỳ năm trước"];
+const PEER=["Toàn chuỗi","Nhóm peer (tuổi · quy mô · vị trí)","Nhóm peer rút gọn (tuổi · quy mô)","Cùng khu vực"];
+const HESO_SO={"Kỳ liền kề":1,"Tháng trước":1,"Quý trước":.97,"Cùng kỳ năm trước":.88};
+/* mùa vụ giả lập theo tháng (1..12) */
+const MUA=[1.02,.84,.95,.97,1.03,1.06,1.08,1.07,.98,.96,1,1.12];
+
+/* ======================================================================
+   3. BỘ LỌC
+   ====================================================================== */
+const F={tu:"2026-11",den:"2026-11",so:SO[0],mien:"",kv:"",cdt:"",tuoi:"",ch:"",peer:PEER[0]};
+/* danh sách tháng trong khoảng Từ–Đến, và hệ số doanh thu cộng dồn */
+function months(){
+  let [y1,m1]=F.tu.split('-').map(Number),[y2,m2]=F.den.split('-').map(Number);
+  if(y1*12+m1>y2*12+m2)[y1,m1,y2,m2]=[y2,m2,y1,m1];
+  const out=[];for(let k=y1*12+m1-1;k<=y2*12+m2-1;k++)out.push({y:Math.floor(k/12),m:k%12+1});
+  return out;
+}
+function hesoKy(){return months().reduce((a,x)=>a+MUA[x.m-1]*(x.y<2026?.9:1),0)}
+function kyText(){const ms=months(),f=x=>String(x.m).padStart(2,'0')+"/"+x.y;
+  return ms.length===1?"Tháng "+f(ms[0]):f(ms[0])+" – "+f(ms[ms.length-1])+" ("+ms.length+" tháng)"}
+function fill(el,opts,label){el.innerHTML=(label?`<option value="">${label}</option>`:"")+
+  opts.map(o=>`<option value="${o}">${o}</option>`).join('')}
+fill(fSo,SO,null); fill(fPeer,PEER,null);
+fill(fMien,Object.keys(MIEN),"Tất cả miền");
+fill(fCDT,CDT,"Tất cả chủ đầu tư");
+fill(fTuoi,["Dưới 12 tháng","Trên 12 tháng"],"Tất cả");
+function cascade(){
+  const kvs=uniq(STORES.filter(s=>!F.mien||s.mien===F.mien).map(s=>s.khu_vuc));
+  fill(fKV,kvs,"Tất cả khu vực"); if(F.kv&&!kvs.includes(F.kv))F.kv="";
+  fKV.value=F.kv;
+  const chs=STORES.filter(s=>(!F.mien||s.mien===F.mien)&&(!F.kv||s.khu_vuc===F.kv)
+    &&(!F.cdt||s.cdt===F.cdt)&&(!F.tuoi||(F.tuoi==="Dưới 12 tháng"?s.thang_hd<12:s.thang_hd>=12)));
+  fill(fCH,chs.map(s=>s.ten),"Tất cả cửa hàng");
+  if(F.ch&&!chs.some(s=>s.ten===F.ch))F.ch="";
+  fCH.value=F.ch;
+}
+cascade();
+[["fTu","tu"],["fDen","den"],["fSo","so"],["fMien","mien"],["fKV","kv"],["fCDT","cdt"],["fTuoi","tuoi"],
+ ["fCH","ch"],["fPeer","peer"]].forEach(([id,k])=>{
+  document.getElementById(id).addEventListener('change',e=>{if((k==="tu"||k==="den")&&!e.target.value)return; F[k]=e.target.value;
+    if(["mien","kv","cdt","tuoi"].includes(k))cascade(); renderAll()});
+});
+fReset.addEventListener('click',()=>{F.mien=F.kv=F.cdt=F.tuoi=F.ch="";
+  ["fMien","fKV","fCDT","fTuoi","fCH"].forEach(i=>document.getElementById(i).value="");
+  cascade(); renderAll()});
+
+function rows(){
+  return STORES.filter(s=>
+    (!F.mien||s.mien===F.mien)&&(!F.kv||s.khu_vuc===F.kv)&&(!F.cdt||s.cdt===F.cdt)&&
+    (!F.tuoi||(F.tuoi==="Dưới 12 tháng"?s.thang_hd<12:s.thang_hd>=12))&&(!F.ch||s.ten===F.ch));
+}
+/* chỉ số của 1 cửa hàng trong kỳ đang chọn */
+function m(s){
+  const h=hesoKy(), hs=HESO_SO[F.so];
+  const dt=s.dt_thang*h;
+  return {...s, dt, target:s.target*h, tc:Math.round(s.tc*h),
+    tt: s.tang_truong*(hs===1?1:hs*1.04)};
+}
+/* mốc so sánh: trung vị tăng trưởng của nhóm peer.
+   Nhóm dưới PEER_MIN cửa hàng thì lùi dần về nhóm rộng hơn; ghi lại nhóm thực dùng vào s.peerTen / s.peerN */
+const PEER_MIN=5;
+const LADDER=[
+  [],
+  [s=>s.peer, s=>s.peer_rut, s=>s.peer_tuoi],
+  [s=>s.peer_rut, s=>s.peer_tuoi],
+  [s=>s.khu_vuc, s=>s.mien]];
+function peerBase(s,all){
+  s.lui=false;
+  if(F.peer===PEER[0]){s.peerTen="Toàn chuỗi";s.peerN=all.length;return median(all.map(x=>x.tt))}
+  const steps=LADDER[PEER.indexOf(F.peer)];
+  for(let i=0;i<steps.length;i++){
+    const k=steps[i](s), g=all.filter(x=>steps[i](x)===k);
+    if(g.length>=PEER_MIN){s.peerTen=k;s.peerN=g.length;s.lui=i>0;return median(g.map(x=>x.tt))}
+  }
+  s.peerTen="Toàn chuỗi (nhóm quá nhỏ)";s.peerN=all.length;s.lui=true;
+  return median(all.map(x=>x.tt));
+}
+
+/* ======================================================================
+   4. BIỂU ĐỒ
+   ====================================================================== */
+const charts={};
+function ch(id){const el=document.getElementById(id);
+  if(!charts[id]||charts[id].isDisposed?.())charts[id]=echarts.init(el);return charts[id]}
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
+const AX={axisLine:{lineStyle:{color:"#C3B99E"}},axisLabel:{color:"#5C5A4E",fontSize:11},
+  splitLine:{lineStyle:{color:"#DED5BE",type:"dashed"}},nameTextStyle:{color:"#8B8776",fontSize:11}};
+const BASE={textStyle:{fontFamily:"'Be Vietnam Pro',sans-serif"},
+  tooltip:{backgroundColor:"#FBF8EF",borderColor:"#C3B99E",textStyle:{color:"#26251F",fontSize:12},
+    extraCssText:"box-shadow:0 4px 14px rgba(60,55,35,.14);border-radius:3px"}};
+const ic=(p,c)=>`<div class="ic" style="background:${c}22"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round">${p}</svg></div>`;
+const I={
+ store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/>',
+ money:'<path d="M12 3v18"/><path d="M6 8h9a3 3 0 010 6H7"/>',
+ star:'<path d="M12 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L12 16.3 7 19.1l1.2-5.5L4 9.8l5.6-.6z"/>',
+ alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ cart:'<path d="M5 7h14l-1.4 11H6.4z"/><path d="M9 7V5a3 3 0 016 0v2"/>',
+ bill:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-3-2z"/><path d="M8 8h8M8 12h8"/>',
+ box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+ area:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>',
+ tagc:'<path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/>',
+ down:'<path d="M4 7h16M4 12h10M4 17h6"/>',
+ cup:'<path d="M5 6h12v6a6 6 0 01-12 0z"/><path d="M17 8h2a2 2 0 010 4h-2"/><path d="M4 21h14"/>',
+ gift:'<rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M3 12h18M12 8v12"/><path d="M12 8S10 3 8 5s4 3 4 3 6 1 4-3-4 3-4 3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ cos:'<path d="M4 18V6l8 5 8-5v12"/>',
+ sqm:'<path d="M4 4h16v16H4z"/><path d="M8 20V8h12"/>',
+ hour:'<circle cx="12" cy="12" r="9"/><path d="M12 12l4-2"/><path d="M12 12v-5"/>',
+ seat:'<path d="M6 10V6a2 2 0 012-2h8a2 2 0 012 2v4"/><path d="M4 10h16v6H4z"/><path d="M6 16v3M18 16v3"/>',
+ food:'<path d="M6 3v8a3 3 0 006 0V3"/><path d="M9 11v10"/><path d="M17 3v18"/><path d="M15 3h4v6h-4z"/>'
+};
+function kpi(icPath,color,t,v,d){
+  return `<div class="kpi">${ic(icPath,color)}<div class="bd"><div class="kt">${t}</div>
+    <div class="kv">${v}</div><div class="kd">${d||""}</div></div></div>`;
+}
+
+/* ======================================================================
+   5. TRANG 1
+   ====================================================================== */
+let colorBy="khu_vuc", devLevel="ch";
+function quadOf(s,base){
+  const up=s.tt>=base, ok=s.clvh>=82;
+  return up&&ok?"I":!up&&ok?"II":up&&!ok?"IV":"III";
+}
+function page1(){
+  const all=rows().map(m);
+  const totalDT=all.reduce((a,s)=>a+s.dt,0);
+  const totalTarget=all.reduce((a,s)=>a+s.target,0);
+  const avgCLVH=all.reduce((a,s)=>a+s.clvh,0)/(all.length||1);
+  const base=median(all.map(s=>s.tt));
+  const moi=all.filter(s=>s.thang_hd<12).length;
+  /* dự kiến cuối kỳ: giả định đã qua 21/30 ngày */
+  const tiLe=21/30;
+  all.forEach(s=>{s.luyke=s.dt*tiLe*s.pace; s.dukien=s.luyke/tiLe; s.thieu=s.target-s.dukien});
+  const warn=all.filter(s=>s.dukien<s.target).sort((a,b)=>b.thieu-a.thieu);
+
+  k1.innerHTML=[
+    kpi(I.store,"#41607C","Số cửa hàng trong bộ lọc",num(all.length),
+        `${moi} cửa hàng hoạt động dưới 12 tháng`),
+    kpi(I.money,"#5C6B47","Doanh thu toàn bộ lọc",sv(totalDT),
+        `<span class="${base>=0?'up':'dn'}">${sg(base)}</span> trung vị tăng trưởng`),
+    kpi(I.shield,"#C08A2E","Điểm chất lượng vận hành",avgCLVH.toFixed(1).replace('.',','),
+        `trung bình, mốc chuẩn 82 điểm`),
+    kpi(I.star,"#7E6A4E","Đạt target kỳ",pct(totalDT/totalTarget,1),
+        `${num(all.length-warn.length)}/${num(all.length)} cửa hàng đạt dự kiến`),
+    kpi(I.alert,"#A3352B","Cửa hàng không đạt dự kiến",num(warn.length),
+        `thiếu tổng ${sv(warn.reduce((a,s)=>a+s.thieu,0))}`)
+  ].join('');
+
+  /* ---- 4.1 ma trận ---- */
+  all.forEach(s=>{s.base=peerBase(s,all); s.q=quadOf(s,s.base)});
+  const keyOf=s=>colorBy==="khu_vuc"?s.khu_vuc:colorBy==="cdt"?s.cdt:(F.peer===PEER[0]?s.peer_rut:s.peerTen);
+  let groups=uniq(all.map(keyOf));
+  if(groups.length>8){
+    const sum={}; all.forEach(s=>sum[keyOf(s)]=(sum[keyOf(s)]||0)+s.dt);
+    const top=Object.entries(sum).sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[0]);
+    groups=[...top,"Khác"];
+  }
+  const gOf=s=>{const k=keyOf(s);return groups.includes(k)?k:"Khác"};
+  const maxDT=Math.max(...all.map(s=>s.dt));
+  /* mốc peer: mỗi cửa hàng so với trung vị nhóm của nó, nên trục X đổi sang chênh lệch và đường dọc ở 0 */
+  const byPeer=F.peer!==PEER[0];
+  const xv=s=>byPeer?s.tt-s.base:s.tt;
+  const xLine=byPeer?0:base;
+  const nNhom=uniq(all.map(s=>s.peerTen)).length, nLui=all.filter(s=>s.lui).length;
+  hMatrix.textContent = byPeer
+    ? `Trục ngang: chênh lệch % tăng trưởng so với trung vị nhóm của chính cửa hàng, đường dọc tại 0. Đang dùng ${nNhom} nhóm mốc`+
+      (nLui?`; ${nLui} cửa hàng có nhóm dưới ${PEER_MIN} cửa hàng nên lùi về nhóm rộng hơn (xem tooltip).`:".")+
+      ` Đường ngang tại mốc 82 điểm (chờ thống nhất với BC CLVH: 82 hay 85%).`
+    : "Đường ngang tại mốc 82 điểm (chờ thống nhất với BC CLVH: 82 hay 85%). Đường dọc tại trung vị tăng trưởng toàn chuỗi trong bộ lọc.";
+  ch("c_matrix").setOption({...BASE,
+    grid:{left:6,right:18,top:34,bottom:34,containLabel:true},
+    legend:{top:0,type:"scroll",width:"92%",textStyle:{color:"#5C5A4E",fontSize:11},itemHeight:9,itemWidth:11},
+    tooltip:{...BASE.tooltip,formatter:p=>{const d=p.data&&p.data.s; if(!d)return '';
+      return `<b>${d.ten}</b><br>${d.cdt} · ${d.boi_canh} · ${d.thang_hd} tháng hoạt động<br>
+        Doanh thu: ${sv(d.dt)}<br>Tăng trưởng: ${sg(d.tt)}${byPeer?`<br>Mốc: trung vị nhóm <b>${d.peerTen}</b> (${d.peerN} CH) = ${sg(d.base)}${d.lui?' · đã lùi nhóm':''}<br>Chênh lệch: <b>${sg(d.tt-d.base)}</b>`:''}<br>Điểm CLVH: ${d.clvh.toFixed(1).replace('.',',')}
+        <br>Nhóm: ${QUAD[d.q].t}`}},
+    xAxis:{type:"value",name:byPeer?"Chênh lệch % tăng trưởng so với nhóm peer":"% tăng trưởng doanh thu",nameLocation:"middle",nameGap:28,...AX,
+      axisLabel:{...AX.axisLabel,formatter:v=>(v*100).toFixed(0)+"%"}},
+    yAxis:{type:"value",name:"Điểm chất lượng vận hành",nameLocation:"middle",nameGap:36,
+      min:55,max:100,...AX},
+    series:groups.map((g,i)=>({name:g,type:"scatter",
+      symbolSize:(v,p)=>10+Math.sqrt((p.data.s.dt)/maxDT)*26,
+      itemStyle:{color:PALETTE[i%PALETTE.length],opacity:.78,borderColor:"#F7F3E7",borderWidth:1},
+      emphasis:{itemStyle:{opacity:1,borderWidth:2}},
+      data:all.filter(s=>gOf(s)===g).map(s=>({value:[xv(s),s.clvh],s}))
+    })).concat([{type:"scatter",data:[],silent:true,markLine:{symbol:"none",silent:true,
+      lineStyle:{color:"#8B8776",type:"dashed",width:1.3},
+      label:{position:"insideEndTop",color:"#8B8776",fontSize:10.5,formatter:p=>p.name},
+      data:[{yAxis:82,name:"Mốc 82 điểm"},
+            {xAxis:xLine,name:byPeer?"= trung vị nhóm":"Trung vị "+sg(base),
+             label:{position:"end",rotate:0,color:"#8B8776",fontSize:10.5}}]}}])},true);
+
+  lgQuad.innerHTML=Object.keys(QUAD).map(k=>
+    `<span><i class="dot" style="background:${QUAD[k].c}"></i>${QUAD[k].t} · ${all.filter(s=>s.q===k).length} cửa hàng</span>`).join('');
+
+  /* ---- góc phần tư ---- */
+  const qs=Object.keys(QUAD).map(k=>({k,...QUAD[k],
+    n:all.filter(s=>s.q===k).length, dt:all.filter(s=>s.q===k).reduce((a,s)=>a+s.dt,0)}));
+  ch("c_quad").setOption({...BASE,
+    tooltip:{...BASE.tooltip,formatter:p=>`${p.name}<br>${p.value} cửa hàng · ${p.percent}%`},
+    legend:{bottom:0,textStyle:{color:"#5C5A4E",fontSize:10.5},itemHeight:9,itemWidth:11,type:"scroll",width:"96%"},
+    series:[{type:"pie",radius:["48%","72%"],center:["50%","44%"],
+      itemStyle:{borderColor:"#F7F3E7",borderWidth:2},
+      label:{color:"#5C5A4E",fontSize:11,
+        formatter:p=>p.value?p.percent.toFixed(1).replace('.',',')+"%":""},
+      labelLine:{show:true},
+      data:qs.map(q=>({name:q.t,value:q.n,itemStyle:{color:q.c},
+        label:{show:!!q.n},labelLine:{show:!!q.n}}))}]},true);
+  t_quad.innerHTML=`<thead><tr><th class="l">Nhóm</th><th>Cửa hàng</th><th>Doanh thu</th><th>Tỉ trọng DT</th></tr></thead><tbody>`+
+    qs.map(q=>`<tr><td class="l"><i class="dot" style="background:${q.c}"></i>${q.t}</td>
+      <td class="mono">${q.n}</td><td class="mono">${sv(q.dt)}</td>
+      <td class="mono">${totalDT?pct(q.dt/totalDT,1):"—"}</td></tr>`).join('')+`</tbody>`;
+
+  /* ---- 4.2 độ lệch ---- */
+  let dev=[];
+  if(devLevel==="ch"){
+    dev=all.map(s=>({ten:s.ten,dtt:s.tt-s.base,dcl:s.clvh-82,dt:s.dt}));
+  }else{
+    const key=devLevel==="khu_vuc"?(s=>s.khu_vuc):(s=>F.peer===PEER[0]?s.peer_rut:s.peerTen);
+    const g={}; all.forEach(s=>{const k=key(s);(g[k]=g[k]||[]).push(s)});
+    dev=Object.entries(g).map(([k,l])=>({ten:k,
+      dtt:median(l.map(s=>s.tt))-base,
+      dcl:l.reduce((a,s)=>a+s.clvh,0)/l.length-82,
+      dt:l.reduce((a,s)=>a+s.dt,0)}));
+  }
+  dev.sort((a,b)=>a.dtt-b.dtt);
+  if(dev.length>22){dev=[...dev.slice(0,11),...dev.slice(-11)]}
+  ch("c_dev").setOption({...BASE,
+    grid:[{left:6,right:"53%",top:36,bottom:24,containLabel:true},
+          {left:"53%",right:14,top:36,bottom:24,containLabel:true}],
+    tooltip:{...BASE.tooltip,trigger:"axis",axisPointer:{type:"shadow"},
+      formatter:p=>{const i=p[0].dataIndex,d=dev[i];
+        return `<b>${d.ten}</b><br>Chênh lệch tăng trưởng: ${sg(d.dtt)}<br>Chênh lệch điểm CLVH: ${d.dcl>=0?"+":""}${d.dcl.toFixed(1).replace('.',',')}`}},
+    title:[{text:"Chênh lệch % tăng trưởng",left:"23%",top:4,textAlign:"center",
+            textStyle:{fontSize:11.5,color:"#5C5A4E",fontWeight:500}},
+           {text:"Chênh lệch điểm CLVH so với mốc 82",left:"77%",top:4,textAlign:"center",
+            textStyle:{fontSize:11.5,color:"#5C5A4E",fontWeight:500}}],
+    xAxis:[{type:"value",gridIndex:0,...AX,axisLabel:{...AX.axisLabel,formatter:v=>(v*100).toFixed(0)+"%"}},
+           {type:"value",gridIndex:1,...AX}],
+    yAxis:[{type:"category",gridIndex:0,data:dev.map(d=>d.ten),...AX,
+            axisLabel:{...AX.axisLabel,fontSize:10.5,width:150,overflow:"truncate"}},
+           {type:"category",gridIndex:1,data:dev.map(d=>d.ten),...AX,axisLabel:{show:false},
+            axisTick:{show:false}}],
+    series:[
+      {type:"bar",xAxisIndex:0,yAxisIndex:0,data:dev.map(d=>({value:d.dtt,
+        itemStyle:{color:d.dtt>=0?"#5C6B47":"#A3352B"}})),barMaxWidth:13},
+      {type:"bar",xAxisIndex:1,yAxisIndex:1,data:dev.map(d=>({value:+d.dcl.toFixed(1),
+        itemStyle:{color:d.dcl>=0?"#41607C":"#C08A2E"}})),barMaxWidth:13}
+    ]},true);
+
+  /* ---- 4.3 / 4.4 xếp hạng ---- */
+  const pr=(arr,v)=>{const s=[...arr].sort((a,b)=>a-b);
+    return s.filter(x=>x<v).length/(s.length-1||1)*100};
+  const aDT=all.map(s=>s.dt), aTT=all.map(s=>s.tt), aCL=all.map(s=>s.clvh);
+  all.forEach(s=>{
+    s.diem = 0.40*pr(aDT,s.dt) + 0.35*pr(aTT,s.tt) + 0.25*pr(aCL,s.clvh);
+    s.duDK = s.thang_hd>=3;
+  });
+  const xh=all.filter(s=>s.duDK);
+  /* bước 1: khoảng cách tới tâm ma trận, hai trục chuẩn hoá theo độ lệch chuẩn */
+  const sd=a=>{const mu=a.reduce((x,y)=>x+y,0)/(a.length||1);
+    return Math.sqrt(a.reduce((x,y)=>x+(y-mu)**2,0)/(a.length||1))||1};
+  const sdX=sd(xh.map(s=>s.tt-s.base)), sdY=sd(xh.map(s=>s.clvh));
+  xh.forEach(s=>{s.kc=Math.hypot((s.tt-s.base)/sdX,(s.clvh-82)/sdY)});
+  const pick10=(quad,dir)=>{
+    const a=xh.filter(s=>s.q===quad).sort((x,y)=>y.kc-x.kc).slice(0,10);
+    a.forEach(s=>s.cach="Góc "+quad);
+    if(a.length<10){
+      const rest=xh.filter(s=>!a.includes(s)&&(quad==="I"?s.q!=="III":s.q!=="I"))
+        .sort((x,y)=>dir*(y.diem-x.diem)).slice(0,10-a.length);
+      rest.forEach(s=>s.cach="Điểm tổng hợp"); a.push(...rest);
+    }
+    return a;
+  };
+  const top=pick10("I",1), bot=pick10("III",-1);
+  const tbl=arr=>`<thead><tr><th>#</th><th class="l">Cửa hàng</th><th>Doanh thu</th>
+    <th>% tăng trưởng</th><th>Điểm CLVH</th><th>Điểm tổng hợp</th><th class="l">Xếp theo</th></tr></thead><tbody>`+
+    arr.map((s,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${s.ten}</td>
+      <td class="mono">${sv(s.dt)}</td>
+      <td class="mono ${s.tt>=0?'up':'dn'}">${sg(s.tt)}</td>
+      <td class="mono">${s.clvh.toFixed(1).replace('.',',')}</td>
+      <td class="mono"><b>${s.diem.toFixed(1).replace('.',',')}</b></td>
+      <td class="l" style="color:var(--ink3)">${s.cach}</td></tr>`).join('')+`</tbody>`;
+  t_top.innerHTML=tbl(top); t_bot.innerHTML=tbl(bot);
+
+  /* ---- 4.5 cảnh báo ---- */
+  warnCount.textContent=warn.length+" cửa hàng";
+  t_warn.innerHTML=`<thead><tr><th class="l">Cửa hàng</th><th class="l">Khu vực</th>
+    <th>Target kỳ</th><th>Luỹ kế</th><th>Dự kiến cuối kỳ</th><th>Thiếu</th><th>% đạt dự kiến</th></tr></thead><tbody>`+
+    (warn.length?warn.map(s=>`<tr><td class="l">${s.ten}</td><td class="l">${s.khu_vuc}</td>
+      <td class="mono">${sv(s.target)}</td><td class="mono">${sv(s.luyke)}</td>
+      <td class="mono">${sv(s.dukien)}</td><td class="mono dn">${sv(s.thieu)}</td>
+      <td class="mono">${pct(s.dukien/s.target,0)}</td></tr>`).join('')
+     :`<tr><td colspan="7" class="l" style="color:var(--ink3)">Mọi cửa hàng trong bộ lọc đều đạt target dự kiến.</td></tr>`)+`</tbody>`;
+}
+
+/* ======================================================================
+   6. TRANG 2
+   ====================================================================== */
+let treeMode="dt", heatMode="tc", treeRows=[], treePath=[];
+const TREE_LV=[["loai","Loại sản phẩm"],["nhom","Nhóm"],["dong","Dòng"],["mon","Món"],["sku","SKU"]];
+function drawTree(){
+  const val=k=>treeMode==="dt"?k.dt:k.sl, fmtV=v=>treeMode==="dt"?sv(v):num(v);
+  const tot=treeRows.reduce((a,k)=>a+val(k),0)||1;
+  let html=`<div class="dcol"><h4>Tổng</h4><div class="droot"><b>${fmtV(tot)}</b>${treeMode==="dt"?"doanh thu":"sản phẩm bán ra"}</div></div>`;
+  let rows=treeRows, parent="Tổng", parentV=tot;
+  for(let lv=0;lv<TREE_LV.length;lv++){
+    const key=TREE_LV[lv][0], g={};
+    rows.forEach(k=>{(g[k[key]]=g[k[key]]||[]).push(k)});
+    const items=Object.entries(g).map(([n,l])=>({n,l,v:l.reduce((a,k)=>a+val(k),0)})).sort((a,b)=>b.v-a.v);
+    if(!items.length)break;
+    if(!items.some(x=>x.n===treePath[lv]))treePath[lv]=items[0].n;
+    const last=lv===TREE_LV.length-1;
+    html+=`<div class="dcol"><h4>${TREE_LV[lv][1]}<span>${lv?"trong "+parent:"toàn bộ"}</span></h4><div class="dlist">`+
+      items.map(x=>`<div class="dn${x.n===treePath[lv]&&!last?" on":""}${last?" leaf":""}" data-lv="${lv}" data-n="${x.n.replace(/"/g,"&quot;")}">
+        <div class="t"><b title="${x.n}">${x.n}</b><i>${fmtV(x.v)}</i></div>
+        <div class="br"><div style="width:${Math.max(1.5,x.v/parentV*100).toFixed(1)}%"></div></div>
+        <div class="s">${pct(x.v/parentV)} trong mục cha · ${pct(x.v/tot)} tổng</div></div>`).join('')+`</div></div>`;
+    const sel=items.find(x=>x.n===treePath[lv]);
+    rows=sel.l; parent=sel.n; parentV=sel.v||1;
+  }
+  c_tree.innerHTML=html;
+  c_tree.querySelectorAll('.dn:not(.leaf)').forEach(d=>d.addEventListener('click',()=>{
+    const lv=+d.dataset.lv; treePath[lv]=d.dataset.n; treePath.length=lv+1; drawTree()}));
+}
+const THU=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","CN"];
+const GIO=Array.from({length:16},(_,i)=>i+7);
+function page2(){
+  const all=rows().map(m);
+  if(!all.length)return;
+  const n=all.length;
+  const dt=all.reduce((a,s)=>a+s.dt,0);
+  const target=all.reduce((a,s)=>a+s.target,0);
+  const tc=all.reduce((a,s)=>a+s.tc,0);
+  const upt=all.reduce((a,s)=>a+s.upt*s.tc,0)/tc;
+  const dien_tich=all.reduce((a,s)=>a+s.dien_tich,0);
+  const so_ghe=all.reduce((a,s)=>a+s.so_ghe,0);
+  const gio_cong=all.reduce((a,s)=>a+s.gio_cong*months().length,0);
+  const gio_mo=all.reduce((a,s)=>a+(s.gio_dong-s.gio_mo),0)/n*30*months().length;
+  const soMon=tc*upt;
+
+  /* cơ cấu SKU theo bộ lọc, trọng số theo bối cảnh */
+  const wFood = all.filter(s=>s.boi_canh==="Khu văn phòng").length/n;
+  const wGift = all.filter(s=>s.boi_canh==="Điểm du lịch").length/n;
+  const skuRows=SKUS.map(k=>{
+    let w=k.pop;
+    if(k.loai==="Đồ ăn")w*=1+wFood*.8;
+    if(k.loai==="Sản phẩm quà tặng")w*=.6+wGift*2.4;
+    return {...k,w};
+  });
+  const sumW=skuRows.reduce((a,k)=>a+k.w,0);
+  skuRows.forEach(k=>{k.sl=soMon*k.w/sumW; k.dt=k.sl*k.gia; k.cg=k.sl*k.cogs});
+  const dsNiemYet=skuRows.reduce((a,k)=>a+k.dt,0);
+  const scale=dt/dsNiemYet;
+  skuRows.forEach(k=>{k.sl*=scale;k.dt*=scale;k.cg*=scale});
+  const cogs=skuRows.reduce((a,k)=>a+k.cg,0);
+  const dtAn=skuRows.filter(k=>k.loai==="Đồ ăn").reduce((a,k)=>a+k.dt,0);
+  const dtLN=skuRows.filter(k=>k.loai==="Sản phẩm quà tặng").reduce((a,k)=>a+k.dt,0);
+
+  /* ---- kênh bán (tầng 1) × nguồn ưu đãi theo đầu mã CTKM (tầng 2) ----
+     d = chi phí giảm giá / doanh số của nhóm hoá đơn; tự nhiên = hoá đơn không áp dụng CTKM (d = 0) */
+  const aov=dt/tc;
+  const shDeli=.24+wFood*.09;
+  const KB=[
+    {kenh:"Tại chỗ",ti:1-shDeli,c:"#3F4A35",subs:[
+      {ten:"CRM (loyalty, push sales)",ti:.17,d:.14,aovK:1.06,c:"#41607C"},
+      {ten:"Nội bộ",ti:.03,d:.42,aovK:.72,c:"#8A9670"},
+      {ten:"CTKM khác (offline, voucher)",ti:.11,d:.11,aovK:1.02,c:"#C08A2E"},
+      {ten:"Tự nhiên (không CTKM)",ti:.69,d:0,aovK:1.13,c:"#5C6B47"}]},
+    {kenh:"Đối tác giao hàng",ti:shDeli,c:"#A3352B",subs:[
+      {ten:"CTKM đối tác",ti:.56,d:.19,aovK:.84,c:"#A3352B"},
+      {ten:"Tự nhiên (không CTKM)",ti:.44,d:0,aovK:.9,c:"#7E6A4E"}]}];
+  KB.forEach(g=>g.subs.forEach(x=>{x.dt=dt*g.ti*x.ti; x.gross=x.dt/(1-x.d); x.cp=x.gross-x.dt; x.aov=aov*x.aovK}));
+  const agg=l=>{const dtS=l.reduce((a,x)=>a+x.dt,0),gr=l.reduce((a,x)=>a+x.gross,0),cp=l.reduce((a,x)=>a+x.cp,0),
+    dtM=l.filter(x=>x.d>0).reduce((a,x)=>a+x.dt,0),tcS=l.reduce((a,x)=>a+x.dt/x.aov,0);
+    return {dt:dtS,promo:gr?cp/gr:0,markdown:dtM?cp/dtM:null,aov:tcS?dtS/tcS:0}};
+  const leaves=KB.flatMap(g=>g.subs);
+  const TOT=agg(leaves);
+  const promo=TOT.promo, markdown=TOT.markdown;
+  const dtDeli=dt*shDeli;
+  const dtTN=leaves.filter(x=>x.d===0).reduce((a,x)=>a+x.dt,0);
+  const revpash=(dt-dtDeli)/(so_ghe*gio_mo);
+  const tt=all.reduce((a,s)=>a+s.tt*s.dt,0)/dt;
+
+  p2scope.textContent = F.ch ? `Cửa hàng ${F.ch}` : `Tổng hợp ${n} cửa hàng trong bộ lọc`;
+
+  /* gauge: doanh thu, target, dự kiến cuối kỳ, % tăng trưởng */
+  const dukien=all.reduce((a,s)=>a+s.dt*s.pace,0);
+  const gMax=Math.max(target,dt,dukien)*1.14, tR=Math.min(.995,target/gMax);
+  ch("c_gauge").setOption({...BASE,
+    series:[{type:"gauge",startAngle:200,endAngle:-20,min:0,max:gMax,
+      radius:"100%",center:["50%","66%"],
+      progress:{show:true,width:17,itemStyle:{color:dukien>=target?"#5C6B47":"#C08A2E"}},
+      axisLine:{lineStyle:{width:17,color:[[Math.max(0,tR-.006),"#E2DCC7"],
+        [Math.min(1,tR+.006),"#41607C"],[1,"#E2DCC7"]]}},
+      pointer:{show:false},axisTick:{show:false},splitLine:{show:false},
+      axisLabel:{show:false},anchor:{show:false},
+      title:{show:true,offsetCenter:[0,"30%"],fontSize:12,color:"#5C5A4E"},
+      detail:{valueAnimation:false,offsetCenter:[0,"0%"],fontSize:28,fontWeight:500,color:"#3F4A35",
+        fontFamily:"'Oswald',sans-serif",formatter:v=>sv(v)},
+      data:[{value:dt,name:`đạt ${pct(dt/target,1)} target`}]}]},true);
+  gstat.innerHTML=`<div>Target kỳ<b>${sv(target)}</b></div>`+
+    `<div>Dự kiến cuối kỳ<b class="${dukien>=target?'up':'dn'}">${sv(dukien)}<i>${pct(dukien/target,0)}</i></b></div>`+
+    `<div>Tăng trưởng<b class="${tt>=0?'up':'dn'}">${sg(tt)}</b>so ${F.so.toLowerCase()}</div>`;
+
+  const P=t=>`<span class="pend">${t}</span>`;
+  k2a.innerHTML=[
+    kpi(I.bill,"#41607C","AOV",vnd(aov)+" đ",`<span class="up">${sg(.031)}</span> so kỳ so sánh`),
+    kpi(I.cart,"#41607C","TC — số hoá đơn",num(tc),`<span class="up">${sg(.047)}</span> so kỳ so sánh`),
+    kpi(I.box,"#7E6A4E","UPT",upt.toFixed(2).replace('.',','),"món trên mỗi hoá đơn"),
+    kpi(I.area,"#8B8776","Diện tích khai thác"+P("chờ dữ liệu"),num(dien_tich)+" m²",`${num(so_ghe)} chỗ ngồi`)
+  ].join('');
+  k2b.innerHTML=[
+    kpi(I.tagc,"#C08A2E","% promo cost",pct(promo),"chi phí giảm giá / doanh số"),
+    kpi(I.down,"#C08A2E","% markdown",pct(markdown),"chi phí giảm giá / DT hoá đơn có CTKM"),
+    kpi(I.money,"#5C6B47","Doanh thu TB mỗi sản phẩm",vnd(dt/soMon)+" đ",`${num(soMon)} món bán ra`),
+    kpi(I.cos,"#A3352B","% COS",pct(cogs/dt),`giá vốn ${sv(cogs)} · chỉ món có costing`)
+  ].join('');
+  k2c.innerHTML=[
+    kpi(I.food,"#7E6A4E","Doanh thu đồ ăn",pct(dtAn/dt),`${sv(dtAn)} trên tổng doanh thu`),
+    kpi(I.gift,"#7E6A4E","Doanh thu sản phẩm quà tặng",pct(dtLN/dt),`${sv(dtLN)} trên tổng doanh thu`),
+    kpi(I.clock,"#8B8776","Tổng giờ làm việc"+P("chờ dữ liệu"),num(gio_cong)+" giờ",`bình quân ${num(gio_cong/n)} giờ mỗi cửa hàng`),
+    kpi(I.sqm,"#5C6B47","Doanh thu trên m²"+P("chờ dữ liệu"),vnd(dt/dien_tich)+" đ",`trên ${num(dien_tich)} m²`),
+    kpi(I.hour,"#5C6B47","Doanh thu trên giờ công"+P("chờ dữ liệu"),vnd(dt/gio_cong)+" đ",`trên ${num(gio_cong)} giờ`)
+  ].join('');
+  k2d.innerHTML=[
+    kpi(I.seat,"#4E7A6B","RevPASH"+P("chờ số ghế"),vnd(revpash)+" đ",`DT tại chỗ / (số ghế × giờ mở cửa)`),
+    kpi(I.shield,"#C08A2E","Điểm CLVH bình quân"+P("chờ dữ liệu"),(all.reduce((a,s)=>a+s.clvh,0)/n).toFixed(1).replace('.',','),"lấy từ BC CLVH · mốc 82"),
+    kpi(I.money,"#41607C","Doanh thu tại chỗ",sv(dt-dtDeli),`${pct((dt-dtDeli)/dt,0)} tổng DT · tổng trừ giao hàng`),
+    kpi(I.store,"#8B8776","Doanh thu tự nhiên",pct(dtTN/dt),`${sv(dtTN)} từ hoá đơn không áp dụng CTKM`),
+    kpi(I.star,"#7E6A4E","% tăng trưởng doanh thu",sg(tt),`so ${F.so.toLowerCase()}`)
+  ].join('');
+
+  /* ---- 5.2 bảng kênh ---- */
+  const cell=(x,f)=>x==null?'<td class="mono" style="color:var(--ink3)">—</td>':`<td class="mono">${f(x)}</td>`;
+  const row=(cls,name,o,dot)=>`<tr class="${cls}"><td class="l">${dot?`<i class="dot" style="background:${dot}"></i>`:''}${name}</td>
+      <td class="mono">${pct(o.dt/dt)}</td><td class="mono">${sv(o.dt)}</td>
+      ${cell(o.markdown,pct)}${cell(o.promo>0?o.promo:null,pct)}<td class="mono">${vnd(o.aov)} đ</td></tr>`;
+  t_kenh.innerHTML=`<thead><tr><th class="l">Kênh / nguồn ưu đãi</th><th>% doanh thu</th><th>Doanh thu</th>
+    <th>% markdown</th><th>% promo</th><th>AOV</th></tr></thead><tbody>`+
+    KB.map(g=>row("grp",g.kenh,agg(g.subs),g.c)+
+      g.subs.map(x=>row("sub",x.ten,{dt:x.dt,promo:x.d,markdown:x.d>0?x.cp/x.dt:null,aov:x.aov},x.c)).join('')).join('')+
+    row("grp",`<b>Tổng</b> <span style="font-weight:400;color:var(--ink3)">· trong đó tự nhiên ${pct(dtTN/dt,0)}</span>`,TOT)+`</tbody>`;
+  ch("c_kenh").setOption({...BASE,
+    grid:{left:6,right:14,top:30,bottom:6,containLabel:true},
+    legend:{top:0,type:"scroll",textStyle:{color:"#5C5A4E",fontSize:10.5},itemHeight:9,itemWidth:11},
+    tooltip:{...BASE.tooltip,trigger:"item",formatter:p=>`${p.seriesName}<br>${p.name}: <b>${p.value}%</b> tổng doanh thu`},
+    xAxis:{type:"value",max:100,...AX,axisLabel:{...AX.axisLabel,formatter:v=>v+"%"}},
+    yAxis:{type:"category",data:KB.map(g=>g.kenh),inverse:true,...AX,axisLabel:{...AX.axisLabel,fontSize:10.5}},
+    series:["CRM","Nội bộ","CTKM","Tự nhiên"].map((nm,i)=>({name:nm,type:"bar",stack:"a",barMaxWidth:24,
+      itemStyle:{color:["#41607C","#8A9670","#C08A2E","#5C6B47"][i]},
+      data:KB.map(g=>{const x=g.subs.filter(y=>nm==="CTKM"?/CTKM/.test(y.ten):y.ten.startsWith(nm));
+        return +(x.reduce((a,y)=>a+y.dt,0)/dt*100).toFixed(1)}),
+      label:{show:true,color:"#F7F3E7",fontSize:10,formatter:p=>p.value>=6?p.value+"%":""}}))},true);
+
+  /* ---- 5.3 cơ cấu hàng bán: cây phân rã dạng cột (loại › nhóm › dòng › món › SKU) ---- */
+  treeRows=skuRows; drawTree();
+
+  /* ---- 5.4 cơ cấu menu ---- */
+  const byMon={};
+  skuRows.forEach(k=>{
+    const o=byMon[k.mon]=byMon[k.mon]||{mon:k.mon,loai:k.loai,nhom:k.nhom,sl:0,dt:0,cg:0,real:false};
+    o.sl+=k.sl;o.dt+=k.dt;o.cg+=k.cg;o.real=o.real||k.real;
+  });
+  const mons=Object.values(byMon).map(o=>({...o,gm:(o.dt-o.cg)/o.dt}));
+  const mSL=median(mons.map(o=>o.sl)), mGM=median(mons.map(o=>o.gm));
+  mons.forEach(o=>o.q=o.sl>=mSL?(o.gm>=mGM?"star":"plow"):(o.gm>=mGM?"puz":"dog"));
+  const MQ={star:{t:"Ngôi sao",c:"#C08A2E"},plow:{t:"Ngựa cày",c:"#5C6B47"},
+            puz:{t:"Dấu hỏi",c:"#41607C"},dog:{t:"Chó mực",c:"#A3352B"}};
+  ch("c_menu").setOption({...BASE,
+    grid:{left:6,right:18,top:14,bottom:30,containLabel:true},
+    tooltip:{...BASE.tooltip,formatter:p=>{const d=p.data&&p.data.o; if(!d)return '';
+      return `<b>${d.mon}</b>${d.real?' · giá vốn từ file costing':''}<br>${d.loai} › ${d.nhom}<br>
+        Sản lượng: ${num(d.sl)} món<br>Doanh thu: ${sv(d.dt)}<br>Biên lợi nhuận gộp: ${pct(d.gm)}`}},
+    xAxis:{type:"value",name:"Sản lượng bán (món)",nameLocation:"middle",nameGap:26,...AX,
+      axisLabel:{...AX.axisLabel,formatter:v=>sv(v).replace(' tr','tr')}},
+    yAxis:{type:"value",name:"Biên lợi nhuận gộp",nameLocation:"middle",nameGap:40,...AX,
+      axisLabel:{...AX.axisLabel,formatter:v=>(v*100).toFixed(0)+"%"}},
+    series:Object.keys(MQ).map(k=>({name:MQ[k].t,type:"scatter",
+      symbolSize:(v,p)=>Math.max(9,Math.min(26,Math.sqrt(p.data.o.dt/1e6)*2.3)),
+      itemStyle:{color:MQ[k].c,opacity:.8,borderColor:"#F7F3E7",borderWidth:1},
+      data:mons.filter(o=>o.q===k).map(o=>({value:[o.sl,o.gm],o}))}))
+      .concat([{type:"scatter",data:[],silent:true,markLine:{symbol:"none",silent:true,
+        lineStyle:{color:"#8B8776",type:"dashed",width:1.2},
+        label:{position:"insideEndTop",color:"#8B8776",fontSize:10.5,formatter:p=>p.name},
+        data:[{xAxis:mSL,name:"Trung vị sản lượng"},{yAxis:mGM,name:"Trung vị biên LN"}]}}])},true);
+  lgMenu.innerHTML=Object.keys(MQ).map(k=>
+    `<span><i class="dot" style="background:${MQ[k].c}"></i>${MQ[k].t} · ${mons.filter(o=>o.q===k).length} món</span>`).join('');
+
+  const sumQ={}; Object.keys(MQ).forEach(k=>sumQ[k]={sl:0,dt:0,cg:0,n:0});
+  mons.forEach(o=>{sumQ[o.q].sl+=o.sl;sumQ[o.q].dt+=o.dt;sumQ[o.q].cg+=o.cg;sumQ[o.q].n++});
+  const tSL=Object.values(sumQ).reduce((a,x)=>a+x.sl,0)||1;
+  const tDT=Object.values(sumQ).reduce((a,x)=>a+x.dt,0)||1;
+  const tLai=Object.values(sumQ).reduce((a,x)=>a+x.dt-x.cg,0)||1;
+  const sh=(k,f)=>f==="sl"?sumQ[k].sl/tSL:f==="dt"?sumQ[k].dt/tDT:(sumQ[k].dt-sumQ[k].cg)/tLai;
+  const top3=[...mons].sort((x,y)=>y.sl-x.sl).slice(0,3).reduce((a,o)=>a+o.sl,0)/tSL;
+  /* 7 chỉ số benchmark, ngưỡng theo sheet Bench (giống báo cáo Menu Engineering) */
+  const BM=[
+    ["Cân bằng 2 nhóm chính","Tỷ trọng bán Ngôi sao","≥ 33%",sh("star","sl"),v=>v>=.33,pct],
+    ["Cân bằng 2 nhóm chính","Tỷ trọng bán Ngựa cày","≤ 55%",sh("plow","sl"),v=>v<=.55,pct],
+    ["Cân bằng 2 nhóm chính","Lệch % DT − % lãi (Sao, Ngựa cày)","≤ 2 điểm %",
+      Math.max(Math.abs(sh("star","dt")-sh("star","lai")),Math.abs(sh("plow","dt")-sh("plow","lai"))),v=>v<=.02,pct],
+    ["Mức độ tập trung","Tỷ trọng bán top 3 món","< 38%",top3,v=>v<.38,pct],
+    ["Kiểm soát nhóm kém","Tỷ trọng bán Chó mực + Dấu hỏi","≤ 13%",sh("dog","sl")+sh("puz","sl"),v=>v<=.13,pct],
+    ["Kiểm soát nhóm kém","Tỷ trọng lãi Chó mực","≤ 5%",sh("dog","lai"),v=>v<=.05,pct],
+    ["Kiểm soát nhóm kém","Tỷ trọng bán Chó mực","≤ 5%",sh("dog","sl"),v=>v<=.05,pct]];
+  const dat=BM.filter(b=>b[4](b[3])).length, healthy=dat>=5;
+  hcMenu.innerHTML=`<span class="badge ${healthy?'ok':'bad'}">${healthy?'HEALTHY':'UNHEALTHY'}</span>
+    <span class="t">Đạt ${dat}/7 chỉ số benchmark · Healthy khi đạt từ 5/7</span>`;
+  t_bench.innerHTML=`<thead><tr><th class="l">Tiêu chí</th><th class="l">Chỉ số</th><th>Mức đạt</th><th>Thực tế</th><th>Đánh giá</th></tr></thead><tbody>`+
+    BM.map(b=>`<tr><td class="l" style="color:var(--ink2)">${b[0]}</td><td class="l">${b[1]}</td>
+      <td class="mono">${b[2]}</td><td class="mono">${b[5](b[3])}</td>
+      <td><span class="${b[4](b[3])?'ok':'bad'}">${b[4](b[3])?'Đạt':'Chưa đạt'}</span></td></tr>`).join('')+`</tbody>`;
+  t_menu.innerHTML=`<thead><tr><th class="l">Nhóm</th><th>Số món</th><th>Tỉ trọng bán</th>
+    <th>Tỉ trọng DT</th><th>Tỉ trọng lãi</th><th>Biên LN nhóm</th></tr></thead><tbody>`+
+    Object.keys(MQ).map(k=>{const x=sumQ[k];
+      return `<tr><td class="l"><i class="dot" style="background:${MQ[k].c}"></i>${MQ[k].t}</td>
+        <td class="mono">${x.n}</td><td class="mono">${pct(x.sl/tSL)}</td>
+        <td class="mono">${pct(x.dt/tDT)}</td><td class="mono">${pct((x.dt-x.cg)/tLai)}</td>
+        <td class="mono">${x.dt?pct((x.dt-x.cg)/x.dt):"—"}</td></tr>`}).join('')+`</tbody>`;
+
+  /* ---- 5.5 / 5.6 heatmap ---- */
+  const hsThu=[.93,.90,.95,1.03,1.22,1.34,1.22];
+  const hsGio=[.42,.78,1.05,.96,.80,1.12,1.34,1.06,.82,.74,.86,1.05,1.18,1.02,.74,.38];
+  const tcCell=[], nsCell=[], effCell=[], duCell=[], uptCell=[];
+  const hoursTotal=hsThu.reduce((a,x)=>a+x,0)*hsGio.reduce((a,x)=>a+x,0);
+  THU.forEach((th,ti)=>GIO.forEach((g,gi)=>{
+    const w=hsThu[ti]*hsGio[gi]/hoursTotal;
+    const cell=tc*w*(0.94+rnd()*0.12);
+    tcCell.push([gi,ti,Math.round(cell)]);
+    const nsv=Math.max(2,Math.round(2 + (gio_cong/n/30/16)*hsGio[gi]*1.25*hsThu[ti]*(0.9+rnd()*0.22)));
+    nsCell.push([gi,ti,nsv]);
+    effCell.push([gi,ti,Math.round(cell*aov/Math.max(1,nsv*n))]);
+    duCell.push([gi,ti,+( (0.74 + (g<11?0.12:0) - (g>18?0.08:0) + gauss()*0.035)*100 ).toFixed(1)]);
+    uptCell.push([gi,ti,+(upt*(0.92+ (g>=11&&g<=13?0.16:0) + gauss()*0.05)).toFixed(2)]);
+  }));
+  /* % doanh thu đóng góp của từng ô thứ × giờ trên tổng doanh thu */
+  const dtRaw=tcCell.map(([gi,ti,v])=>[gi,ti,v*aov*(GIO[gi]>=11&&GIO[gi]<=13?1.08:1)]);
+  const dtSum=dtRaw.reduce((a,d)=>a+d[2],0)||1;
+  const dtCell=dtRaw.map(([gi,ti,v])=>[gi,ti,+(v/dtSum*100).toFixed(2)]);
+  const heatSrc={tc:tcCell,du:duCell,upt:uptCell,dt:dtCell};
+  const heatFmt={tc:v=>num(v),du:v=>String(v).replace('.',',')+"%",upt:v=>String(v).replace('.',','),
+    dt:v=>(Math.round(v*10)/10).toString().replace('.',',')+"%"};
+  /* cột = thứ, hàng = giờ; hàng và cột cuối là Tổng (cộng) hoặc bình quân */
+  function heat(id,src,colors,fmt,agg,totFmt){
+    const data=src.map(d=>[d[1],d[0],d[2]]);
+    const vs=data.map(d=>d[2]);
+    const XC=[...THU,"Tổng"], YC=[...GIO.map(g=>g+"h"),"Tổng"];
+    const tx=XC.length-1, ty=YC.length-1;
+    const f=agg==="sum"?(a=>a.reduce((x,y)=>x+y,0)):(a=>a.reduce((x,y)=>x+y,0)/a.length);
+    const tot=[];
+    THU.forEach((_,xi)=>tot.push([xi,ty,f(data.filter(d=>d[0]===xi).map(d=>d[2]))]));
+    GIO.forEach((_,yi)=>tot.push([tx,yi,f(data.filter(d=>d[1]===yi).map(d=>d[2]))]));
+    tot.push([tx,ty,f(vs)]);
+    ch(id).setOption({...BASE,
+      grid:{left:6,right:16,top:46,bottom:8,containLabel:true},
+      tooltip:{...BASE.tooltip,formatter:p=>{
+        const x=XC[p.value[0]],y=YC[p.value[1]];
+        const lab=x==="Tổng"&&y==="Tổng"?"Toàn bộ":x==="Tổng"?`${y} · cả tuần`:y==="Tổng"?`${x} · cả ngày`:`${x} · ${y}`;
+        return `${lab}${p.seriesIndex===1?(agg==="sum"?" (tổng)":" (bình quân)"):""}<br><b>${(p.seriesIndex===1?totFmt:fmt)(p.value[2])}</b>`}},
+      visualMap:{min:Math.min(...vs),max:Math.max(...vs),calculable:true,orient:"horizontal",
+        left:"center",top:4,itemWidth:11,itemHeight:140,seriesIndex:0,
+        textStyle:{color:"#5C5A4E",fontSize:10.5},inRange:{color:colors},formatter:v=>fmt(Math.round(v*100)/100)},
+      xAxis:{type:"category",data:XC,position:"top",splitArea:{show:true},...AX,
+        axisLabel:{...AX.axisLabel,fontSize:10.5}},
+      yAxis:{type:"category",data:YC,inverse:true,splitArea:{show:true},...AX,
+        axisLabel:{...AX.axisLabel,fontSize:10}},
+      series:[
+        {type:"heatmap",data,label:{show:false},
+         itemStyle:{borderColor:"#F7F3E7",borderWidth:1},
+         emphasis:{itemStyle:{borderColor:"#26251F",borderWidth:1.5}}},
+        {type:"heatmap",data:tot,
+         itemStyle:{color:"#E4DECB",borderColor:"#F7F3E7",borderWidth:1},
+         label:{show:true,fontSize:9,color:"#5C5A4E",formatter:p=>totFmt(p.value[2])},
+         emphasis:{itemStyle:{borderColor:"#26251F",borderWidth:1.5}}}
+      ]},true);
+  }
+  const avgFmt=v=>(Math.round(v*10)/10).toString().replace('.',',');
+  heat("c_heatTC",heatSrc[heatMode],["#F4F1E4","#C6CFB2","#8A9670","#5C6B47","#36402D"],heatFmt[heatMode],
+       heatMode==="tc"||heatMode==="dt"?"sum":"avg",
+       heatMode==="tc"?(v=>sv(v)):heatMode==="dt"?heatFmt.dt:heatMode==="du"?(v=>avgFmt(v)+"%"):(v=>v.toFixed(2).replace('.',',')));
+  heat("c_heatNS",nsCell,["#F2F0E8","#C2CCD8","#7D96AE","#41607C","#27405A"],v=>num(v)+" người","sum",v=>num(v));
+  heat("c_heatEff",effCell,["#FAF4E4","#EBD5A4","#C08A2E","#8A5F14"],v=>vnd(v)+" đ/giờ công","avg",v=>sv(v));
+
+  /* ---- 5.7 B3 vs UPT ---- */
+  const pts=all.map(s=>({value:[+s.b3.toFixed(1),s.upt],s}));
+  const xs=all.map(s=>s.b3), ys=all.map(s=>s.upt);
+  const mx=xs.reduce((a,b)=>a+b,0)/n, my=ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0,sxx=0,syy=0;
+  all.forEach(s=>{sxy+=(s.b3-mx)*(s.upt-my);sxx+=(s.b3-mx)**2;syy+=(s.upt-my)**2});
+  const slope=sxx?sxy/sxx:0, inter=my-slope*mx;
+  const r=(sxx&&syy)?sxy/Math.sqrt(sxx*syy):0;
+  const x0=Math.min(...xs), x1=Math.max(...xs);
+  ch("c_b3").setOption({...BASE,
+    grid:{left:6,right:20,top:16,bottom:30,containLabel:true},
+    tooltip:{...BASE.tooltip,formatter:p=>p.data.s
+      ? `<b>${p.data.s.ten}</b><br>Điểm B3: ${p.value[0]}<br>UPT: ${String(p.value[1]).replace('.',',')}`:''},
+    xAxis:{type:"value",name:"Điểm đạt mục B3",nameLocation:"middle",nameGap:26,
+      min:Math.floor(x0/5)*5,max:Math.ceil(x1/5)*5,...AX},
+    yAxis:{type:"value",name:"UPT — số món trên hoá đơn",nameLocation:"middle",nameGap:40,
+      scale:true,...AX,axisLabel:{...AX.axisLabel,formatter:v=>v.toFixed(2).replace('.',',')}},
+    series:[
+      {type:"scatter",data:pts,symbolSize:11,
+       itemStyle:{color:"#5C6B47",opacity:.75,borderColor:"#F7F3E7",borderWidth:1}},
+      {type:"line",data:[[x0,slope*x0+inter],[x1,slope*x1+inter]],symbol:"none",silent:true,
+       lineStyle:{color:"#A3352B",width:1.8,type:"dashed"}}
+    ],
+    title:{text:`Hệ số tương quan r = ${r.toFixed(2).replace('.',',')}`,right:24,top:8,
+      textStyle:{fontSize:11.5,color:"#A3352B",fontWeight:600}}},true);
+}
+
+/* ======================================================================
+   7. ĐIỀU HƯỚNG
+   ====================================================================== */
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(b.dataset.p).classList.add('on');
+  mTitle.textContent = b.dataset.p==="p1"?"Bản đồ toàn chuỗi":"Hiệu suất kinh doanh";
+  mSub.textContent = b.dataset.p==="p1"
+    ? "Xếp nhóm cửa hàng theo tăng trưởng và chất lượng vận hành, tìm điểm nóng"
+    : "Chỉ số tổng, cơ cấu hàng bán, nhịp khách và nhân sự";
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),30);
+}));
+document.querySelectorAll('#segColor button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#segColor button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); colorBy=b.dataset.c; page1()}));
+document.querySelectorAll('#segLevel button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#segLevel button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); devLevel=b.dataset.l; page1()}));
+document.querySelectorAll('#segTree button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#segTree button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); treeMode=b.dataset.m; drawTree()}));
+document.querySelectorAll('#segHeat button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#segHeat button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); heatMode=b.dataset.h; page2()}));
+
+function renderAll(){
+  sCH.textContent = F.ch ? "1 cửa hàng" : num(rows().length)+" cửa hàng";
+  sKy.textContent = kyText(); sSo.textContent = F.so;
+  sPeer.textContent = F.peer.replace(/ \(.*\)/,"");
+  mSub.textContent = document.querySelector('#nav button.on').dataset.p==="p1"
+    ? "Xếp nhóm cửa hàng theo tăng trưởng và chất lượng vận hành, tìm điểm nóng"
+    : "Chỉ số tổng, cơ cấu hàng bán, nhịp khách và nhân sự";
+  page1(); page2();
+  setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),20);
+}
+renderAll();
+</script>
+</body>
+</html>
+
+</body></html>
